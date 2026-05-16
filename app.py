@@ -21,95 +21,177 @@ st.markdown("""
     /* Hide Streamlit default footer and main menu */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
-    header {background-color: transparent;}
-    [data-testid="stHeader"] {background-color: transparent;}
-    .stApp > header > div > div:last-child {display: none;} /* Hides just the top right menu */
+    header {background-color: transparent !important;}
+    [data-testid="stHeader"] {background-color: transparent !important;}
+    .stApp > header > div > div:last-child {display: none;}
     
-    /* Global modern typography */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    /* Premium Modern Typography */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap');
+    
     html, body, [class*="css"] {
         font-family: 'Inter', sans-serif;
     }
     
-    /* Modernize inputs and buttons */
+    /* Subtle Animated Background for the App */
+    .stApp {
+        background: linear-gradient(135deg, #f6f8fd 0%, #f1f5f9 100%);
+    }
+    @media (prefers-color-scheme: dark) {
+        .stApp {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+    }
+
+    /* Gradient Title */
+    h1 {
+        font-family: 'Outfit', sans-serif !important;
+        background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800 !important;
+        letter-spacing: -1px;
+    }
+    
+    /* Modernize inputs and text areas */
     .stTextInput > div > div > input,
     .stTextArea > div > div > textarea {
-        border-radius: 8px;
-        border: 1px solid var(--faded-text-color);
-        padding: 12px;
-        transition: all 0.3s ease;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+    @media (prefers-color-scheme: dark) {
+        .stTextInput > div > div > input,
+        .stTextArea > div > div > textarea {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+        }
     }
     .stTextInput > div > div > input:focus,
     .stTextArea > div > div > textarea:focus {
-        border-color: #34A853;
-        box-shadow: 0 0 0 2px rgba(52, 168, 83, 0.2);
-    }
-    
-    .stButton > button {
-        border-radius: 8px;
-        border: 1px solid transparent;
-        background-color: #f0f2f6;
-        color: #31333F;
-        font-weight: 500;
-        padding: 12px 24px;
-        transition: all 0.2s ease;
+        border-color: #10b981;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        outline: none;
     }
     @media (prefers-color-scheme: dark) {
-        .stButton > button {
-            background-color: #2b2b36;
-            color: #fafafa;
+        .stTextInput > div > div > input:focus,
+        .stTextArea > div > div > textarea:focus {
+            background: rgba(30, 41, 59, 0.9);
         }
     }
+    
+    /* Sweep Button (Streamlit default buttons) */
+    .stButton > button {
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+        color: white !important;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 12px 28px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
     .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        border-color: #34A853;
-        color: #34A853;
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        border: none;
     }
     
-    /* Custom Event Card */
+    /* Glassmorphism Event Cards */
     .event-card {
-        background-color: var(--secondary-background-color);
-        border: 1px solid var(--faded-text-color);
-        border-radius: 12px;
-        padding: 24px;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        padding: 28px;
         margin-bottom: 24px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @media (prefers-color-scheme: dark) {
+        .event-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
     }
     .event-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        border-color: rgba(255, 255, 255, 1);
+    }
+    @media (prefers-color-scheme: dark) {
+        .event-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
     }
     .event-details h3 {
         margin-top: 0;
-        margin-bottom: 8px;
-        font-weight: 600;
-        font-size: 1.25rem;
+        margin-bottom: 10px;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: #0f172a;
+    }
+    @media (prefers-color-scheme: dark) {
+        .event-details h3 { color: #f8fafc; }
     }
     .event-details p {
-        margin: 4px 0;
-        font-size: 0.95rem;
-        color: var(--text-color);
-        opacity: 0.9;
+        margin: 6px 0;
+        font-size: 1rem;
+        color: #475569;
+        line-height: 1.5;
     }
+    @media (prefers-color-scheme: dark) {
+        .event-details p { color: #cbd5e1; }
+    }
+    
+    /* Add to Calendar Button inside Card */
     .add-btn {
-        background-color: #34A853;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
         color: white !important;
-        padding: 12px 24px;
+        padding: 14px 28px;
         text-decoration: none;
-        border-radius: 8px;
+        border-radius: 12px;
         font-weight: 600;
-        box-shadow: 0 4px 6px rgba(52, 168, 83, 0.2);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        transition: all 0.3s ease;
         white-space: nowrap;
+        display: inline-block;
     }
     .add-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 12px rgba(52, 168, 83, 0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+    }
+    
+    /* Clean up Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 32px;
+        background-color: transparent;
+    }
+    .stTabs [data-baseweb="tab"] {
+        height: 50px;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        background-color: transparent;
+    }
+    .stTabs [aria-selected="true"] {
+        color: #3b82f6 !important;
+        border-bottom-color: #3b82f6 !important;
+        border-bottom-width: 3px !important;
     }
     
     /* Responsive Adjustments */
@@ -117,7 +199,7 @@ st.markdown("""
         .event-card {
             flex-direction: column;
             align-items: flex-start;
-            gap: 16px;
+            gap: 20px;
         }
         .add-btn {
             width: 100%;
@@ -127,7 +209,14 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("📅 Universal Calendar Sweeper")
+col_title, col_settings = st.columns([8, 2])
+with col_title:
+    st.markdown("<h1 style='display: flex; align-items: center; gap: 12px;'><span style='-webkit-background-clip: none; -webkit-text-fill-color: initial;'>📅</span> Universal Calendar Sweeper</h1>", unsafe_allow_html=True)
+with col_settings:
+    st.write("")
+    st.write("")
+    with st.popover("⚙️ Settings", use_container_width=True):
+        recur_weeks = st.number_input("Schedule Length (Weeks)", min_value=1, max_value=52, value=14, help="How many weeks should weekly events repeat? (Ignored for one-off events)")
 
 # Try to get API key from environment variables or Streamlit secrets
 api_key = os.environ.get("GEMINI_API_KEY")
@@ -141,7 +230,7 @@ if api_key:
     genai.configure(api_key=api_key)
 else:
     with st.sidebar:
-        st.info("💡 **Developer Note:** Add `GEMINI_API_KEY` to your `.env` file or Streamlit Secrets to automatically hide this sidebar for your users.")
+        st.info("💡 **Developer Note:** Add `GEMINI_API_KEY` to your `.env` file or Streamlit Secrets to automatically hide this API key input.")
         api_key = st.text_input("Gemini API Key", type="password")
         if api_key:
             genai.configure(api_key=api_key)
@@ -188,7 +277,8 @@ def parse_with_gemini(content, mime_type=None):
         "title": "Name of the assignment, exam, or makeup class",
         "date": "YYYY-MM-DD",
         "time": "HH:MM",
-        "notes": "Additional instructions, room number, or lecturer notes"
+        "notes": "Additional instructions, room number, or lecturer notes",
+        "is_recurring": true or false (set to true ONLY if this is a regular weekly class schedule, set to false for exams, assignments, or one-off events)
       }}
     ]
     For the time, use 24-hour format and default to "08:00" if unspecified.
@@ -244,7 +334,7 @@ def extract_text_from_file(uploaded_file):
         return df.to_string()
     return None
 
-def generate_google_calendar_url(event):
+def generate_google_calendar_url(event, recur_weeks):
     title = urllib.parse.quote(event.get('title', 'Event'))
     date_str = event.get('date', '')
     time_str = event.get('time', '08:00')
@@ -258,26 +348,55 @@ def generate_google_calendar_url(event):
         end_format = end_dt.strftime("%Y%m%dT%H%M%S")
         
         url = f"https://calendar.google.com/calendar/render?action=TEMPLATE&text={title}&dates={start_format}/{end_format}&details={notes}"
+        
+        if event.get('is_recurring', False):
+            url += f"&recur=RRULE:FREQ=WEEKLY;COUNT={recur_weeks}"
+            
         return url
     except Exception as e:
         return "#"
 
-def render_events(events):
+def render_events(events, recur_weeks):
     if not events:
         st.info("No events found.")
         return
         
-    for event in events:
-        url = generate_google_calendar_url(event)
+    # 1. Deduplicate exact matches (prevent redundant schedules)
+    unique_events = []
+    seen_exact = set()
+    for e in events:
+        # Create a unique identifier for the event
+        identifier = (str(e.get('title')).lower().strip(), e.get('date'), e.get('time'))
+        if identifier not in seen_exact:
+            seen_exact.add(identifier)
+            unique_events.append(e)
+            
+    # 2. Detect time conflicts (different events at the same time)
+    time_slots = {}
+    for e in unique_events:
+        slot = (e.get('date'), e.get('time'))
+        # Only count valid date/times towards conflicts
+        if slot[0] != 'N/A' and slot[1] != 'N/A':
+            time_slots[slot] = time_slots.get(slot, 0) + 1
+        
+    for event in unique_events:
+        url = generate_google_calendar_url(event, recur_weeks)
         title = event.get('title', 'Untitled Event')
         date = event.get('date', 'N/A')
         time = event.get('time', 'N/A')
         notes = event.get('notes', 'None')
         
+        # Check if this specific event shares a time slot with another event
+        slot = (date, time)
+        has_conflict = time_slots.get(slot, 0) > 1
+        
+        recurring_badge = '<span style="background:#e8f0fe; color:#1967d2; padding:2px 8px; border-radius:12px; font-size:12px; font-weight:600; margin-left:8px;">🔁 Weekly</span>' if event.get('is_recurring') else ''
+        conflict_badge = '<span style="background:#fce8e6; color:#d93025; padding:2px 8px; border-radius:12px; font-size:12px; font-weight:600; margin-left:8px;" title="Another event is scheduled at this exact time!">⚠️ Time Conflict</span>' if has_conflict else ''
+        
         st.markdown(f"""
         <div class="event-card">
             <div class="event-details">
-                <h3>{title}</h3>
+                <h3>{title} {recurring_badge} {conflict_badge}</h3>
                 <p>📅 <b>Date:</b> {date} &nbsp;&nbsp; 🕒 <b>Time:</b> {time}</p>
                 <p>📝 <b>Notes:</b> {notes}</p>
             </div>
@@ -294,7 +413,7 @@ with tab1:
             with st.spinner("Analyzing text..."):
                 events = parse_with_gemini(text_input)
                 if events is not None:
-                    render_events(events)
+                    render_events(events, recur_weeks)
         else:
             st.warning("Please enter some text.")
 
@@ -317,6 +436,6 @@ with tab2:
                         events = None
                 
                 if events is not None:
-                    render_events(events)
+                    render_events(events, recur_weeks)
         else:
             st.warning("Please upload a file.")
